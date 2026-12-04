@@ -5,8 +5,7 @@
 // as per the specs, max y is only 10000
 #define MAX_ROWS 10000  
 
-extern void asmfile(float* inputs,  int* acceleration, int y); // change asmfile to the actual name of your file
-
+extern void asmlogic(float* inputs, int* acceleration, int y);
 
 int main() {
 	int y;
@@ -34,7 +33,7 @@ int main() {
 
 	// Timing the assembly part
 	QueryPerformanceCounter(&start);
-	asmfile(inputs, acceleration, y); // call the asmfile and pass array o inputs, the array of outputs, and the rowcount
+	asmlogic(inputs, acceleration, y); // call the .asm file and pass 1D array of inputs, the empty array of outputs, and the rowcount
 	QueryPerformanceCounter(&end);
 
 	// Converts ticks to milliseconds and microseconds
