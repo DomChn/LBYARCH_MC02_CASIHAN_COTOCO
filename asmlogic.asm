@@ -32,8 +32,5 @@ asmlogic:
 		INC R9 ; move on
 		JMP loop
 
-		;CMP JMP, LOOP
-		;JGE kys
-
 	fin:
 		ret
