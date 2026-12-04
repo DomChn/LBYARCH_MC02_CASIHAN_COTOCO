@@ -1,5 +1,7 @@
 # LBYARCH_MC02
 
+Average Execution Time: 0.0002 milliseconds. As the row number fluctuated between test cases, what was most shocking was the fact that the increase in row number did not necessarily mean that the execution time might not decrease. The difference between 1 row and 50 rows that could be detected by the performance check was still 0 milliseconds.
+
 Sample outputs with correctness checked:
 
 y = 1
