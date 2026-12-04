@@ -4,7 +4,7 @@
 // as per the specs, max y is only 10000
 #define MAX_ROWS 10000  
 
-extern void asmfile(int y, float *inputs, int *acceleration); // change asmfile to the actual name of your file
+extern void asmfile(float* inputs,  int* acceleration, int y); // change asmfile to the actual name of your file
 
 
 int main() {
@@ -13,7 +13,7 @@ int main() {
 	
 	// this is to ensure that input y is a non-empty, positive number, repeats the prompt if invalid input
 	do {
-		if (scanf("%d", &y) == 1 && y > 0 && y <= MAX_ROWS)
+		if (scanf_s("%d", &y) == 1 && y > 0 && y <= MAX_ROWS)
 			valid_input = true;
 	} while(!valid_input);
 	
@@ -22,13 +22,13 @@ int main() {
 	
 	// flattens the 2d array of values into a single 1D array
 	for (int i = 0; i < y; i++) {
-		if (scanf(" %f, %f, %f", &inputs[3 * i], &inputs[3 * i + 1], &inputs[3 * i + 2]) != 3) {
+		if (scanf_s(" %f, %f, %f", &inputs[3 * i], &inputs[3 * i + 1], &inputs[3 * i + 2]) != 3) {
 			return 1;
 		}
 	}
 	
 	// change asmfile to the actual name of your file
-	asmfile(y, inputs, acceleration); // call the asmfile and pass y, the array of inputs, and the array of outputs
+	asmfile(inputs, acceleration, y); // call the asmfile and pass y, the array of inputs, and the array of outputs
 	
 	// print the outputs in the same pattern as the specs
 	for (int i = 0; i < y; i++) {
